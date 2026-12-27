@@ -6,23 +6,28 @@ const press = (buttons, active, cls) => buttons.forEach(b => {
   b.setAttribute('aria-pressed', b === active);
 });
 
-// Hero loaf
-$('#loaf').innerHTML = svg(`
-  <circle cx="318" cy="58" r="38" fill="#eaff7b"/>
-  <g class="steam" stroke="#ffd9ad" stroke-width="6" stroke-linecap="round"><path d="M128 34q-14-16 0-32t0-32"/><path d="M178 26q-14-16 0-32t0-32"/><path d="M228 34q-14-16 0-32t0-32"/></g>
-  <path d="M22 178C8 92 84 46 180 46s176 40 166 128c-4 46-40 62-164 62S30 222 22 178Z" fill="#d97b34" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M30 184c10 34 56 48 152 48s146-12 160-46c-30 22-84 30-160 30S58 208 30 184Z" fill="#a84f1d"/>
-  <g fill="#ffd9a0"><path d="M78 150c-6-40 14-68 44-80 4 34-12 64-44 80Z"/><path d="M146 146c-8-40 8-72 40-86 8 36-8 70-40 86Z"/><path d="M216 146c-10-36 4-68 34-82 10 34-4 64-34 82Z"/></g>
-  <g fill="#fff3dc" opacity=".85"><circle cx="60" cy="140" r="3"/><circle cx="132" cy="70" r="3"/><circle cx="204" cy="78" r="3"/><circle cx="196" cy="168" r="3"/><circle cx="120" cy="172" r="3"/><circle cx="70" cy="172" r="3"/></g>
-  <g transform="rotate(9 316 176)"><path d="M250 142c-16-30 8-52 66-52s82 22 66 52c-7 12-6 20-6 34v48c0 12-6 18-18 18h-84c-12 0-18-6-18-18v-48c0-14 1-22-6-34Z" fill="#fff0d2" stroke="#fff" stroke-width="15" stroke-linejoin="round"/><path d="M250 142c-16-30 8-52 66-52s82 22 66 52c-7 12-6 20-6 34v48c0 12-6 18-18 18h-84c-12 0-18-6-18-18v-48c0-14 1-22-6-34Z" fill="#fff0d2" stroke="#b85c22" stroke-width="8" stroke-linejoin="round"/>
-  <path d="m284 172 24 26 46-56" stroke="#3456d9" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g fill="#edcf9c"><circle cx="276" cy="124" r="5"/><circle cx="308" cy="116" r="4"/><circle cx="344" cy="122" r="6"/><circle cx="274" cy="214" r="5"/><circle cx="340" cy="212" r="6"/><circle cx="312" cy="224" r="4"/></g></g>`)
-  + '<span class="sticker-label">BAKED WITH EVIDENCE</span>';
+// Hero: a loaf in a go-kart
+const wheel = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#17181d" stroke="#fff" stroke-width="6"/><g class="spin"><circle r="${r * .5}" fill="#eaff7b"/><path d="M0 ${-r * .5}V${r * .5}M${-r * .5} 0H${r * .5}" stroke="#17181d" stroke-width="5"/></g></g>`;
+$('#kart').innerHTML = svg(`
+  <circle cx="332" cy="46" r="36" fill="#eaff7b"/>
+  <g class="speed" stroke="#b9cbff" stroke-width="6" stroke-linecap="round"><path d="M-6 150h46M-22 178h40M2 206h22"/></g>
+  <g transform="translate(-122 -72) rotate(-5 316 160)"><path d="M250 142c-16-30 8-52 66-52s82 22 66 52c-7 12-6 20-6 34v48c0 12-6 18-18 18h-84c-12 0-18-6-18-18v-48c0-14 1-22-6-34Z" fill="#fff0d2" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M250 142c-16-30 8-52 66-52s82 22 66 52c-7 12-6 20-6 34v48c0 12-6 18-18 18h-84c-12 0-18-6-18-18v-48c0-14 1-22-6-34Z" fill="#fff0d2" stroke="#b85c22" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M250 132c-8-30 18-46 66-46s74 16 66 46c-40-10-92-10-132 0Z" fill="#3456d9" stroke="#fff" stroke-width="4"/><path d="M308 87h16l3 38h-22z" fill="#eaff7b"/>
+    <rect x="272" y="140" width="94" height="30" rx="15" fill="#17181d"/><path d="M284 150h26M332 150h22" stroke="#9fe0ff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M302 186q16 14 32 0" stroke="#8d3a11" stroke-width="5" stroke-linecap="round"/></g>
+  <path d="M286 188 266 150" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M286 188 266 150" stroke="#17181d" stroke-width="7" stroke-linecap="round"/><path d="m252 160 28-20" stroke="#17181d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M232 156q14 4 24-6" stroke="#b85c22" stroke-width="10" stroke-linecap="round"/>
+  <path d="M44 176c0-10 6-16 16-16h48c12 0 16 8 22 20h140c12-10 28-14 46-10l52 20c14 5 18 16 14 30H46c-6-14-4-30-2-44Z" fill="#e2402b" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M52 206h324" stroke="#a4231a" stroke-width="10"/>
+  <g transform="translate(200 198)"><circle r="21" fill="#fff"/><text x="-8" y="10" font-size="29" font-weight="600" fill="#17213d" style="font-family:Manrope,Arial,sans-serif">5</text></g>
+  ${wheel(92, 222, 38)}${wheel(322, 226, 32)}`)
+  + '<span class="sticker-label">DRIVER: ONE LOAF</span>';
 
-// The recipe
+// The racing line
 const steps = [
   ['⌖', 'Attract', 'Be useful in public', 'Show recruiting leaders a better question.', 'You already make the point in public: fix the criteria, then go fast. Turn that into a weekly teardown of one real-world job description, led by founders, with a clear way to try it on their own role.'],
   ['✳', 'Activate', 'A result on day one', 'Get to a first shortlist in the first session.', 'A guided start with a sample role lets a new user see scored, explained candidates before they connect anything. Test it against the current start and compare how many reach a shortlist.'],
-  ['↗', 'Convert', 'Evidence, not adjectives', 'Let a customer’s client do the convincing.', 'Build one RPO story around the moment a client picked the candidate, and why. Use it on the RPO page, in the demo and in the follow-up. Same proof, three places.'],
+  ['↗', 'Convert', 'Evidence, not adjectives', 'Let a customer’s client do the convincing.', 'Build one customer story around the moment a candidate was chosen, and why. Use it on the website, in the demo and in the follow-up. Same proof, three places.'],
   ['↻', 'Learn', 'Every single week', 'One test. One page. One decision.', 'Each test starts with a belief, a number that would prove it, a limit we won’t cross and a decision date. On that date we keep it, change it or stop it.']
 ];
 $('#route-track').innerHTML = steps.map((s, i) => `<button class="route-step" data-route="${i}"><i class="route-doodle" aria-hidden="true">${s[0]}</i><strong>${s[1]}</strong><small>${s[2]}</small></button>`).join('');
@@ -67,18 +72,18 @@ const art = {
 };
 const plays = [
   ['proof', 'convert', 'Send proof, not PDFs', 'Every firm sends a resume. Yours sends the reason.', 'The best sales page might be a candidate submission.',
-    'A client choosing between five resumes needs a reason to believe one. Your government RPO story already shows this working.',
+    'A client choosing between five resumes needs a reason to believe one. Your government RPO story already shows this working. It also answers the bias question, because anyone can see why a candidate ranked first.',
     'Show RPO leaders two versions of the same submission: a resume, and a resume with scored evidence. Test it against a “save recruiter time” message.',
     'Qualified demo requests from RPO firms. If the evidence message does no better, we keep the simpler one.'],
   ['tear', 'attract', 'The criteria teardown', 'One vague job description. Fixed in public, every week.', 'You already have the opinion. This gives it a format.',
     'It teaches something useful in a minute, and it leads naturally to the product. It also sounds like you, not like a brand account.',
     'Four posts in four weeks, each ending with a simple offer: bring us one job description and we’ll check it with you.',
     'Job descriptions sent in, and trials that start from them. Likes are nice, but they don’t count.'],
-  ['timer', 'activate', 'First shortlist, first session', 'A sample role, scored candidates, and a small “oh, nice”.', 'Let people taste it before they set up the kitchen.',
+  ['timer', 'activate', 'First shortlist, first session', 'A sample role, scored candidates, and a small “oh, nice”.', 'Give people a test lap before they build the kart.',
     'New users decide quickly if a tool is worth the effort. A sample role shows the value before they need data, approvals or an integration.',
     'Watch ten new users try it. Then test a guided start with a sample role against the current start.',
     'The share of trials that reach a shortlist, and how long it takes. Stop if more people finish but fewer come back.'],
-  ['table', 'attract', 'Small room, hard question', 'Eight to ten staffing leaders. One loaf. No slides.', '“How do you prove your candidate is better?” Discuss.',
+  ['table', 'attract', 'Small room, hard question', 'Eight to ten hiring leaders. One loaf. No slides.', '“How do you prove your candidate is better?” Discuss.',
     'People who run recruiting firms learn from each other. A good question and a small room can earn more trust than a big booth.',
     'One online roundtable first. If it works, a small dinner around the Staffing Industry Analysts forum in March.',
     'Follow-up conversations with the right firms. No dinner unless the online one earns it.'],
@@ -126,15 +131,41 @@ dialog.addEventListener('click', e => {
 
 // 90 days
 const plan = [
-  ['Days 1 to 30', 'Prep', 'Learn the kitchen before changing the menu.', [['Week 1', 'Agree what each step means and check the tracking.'], ['Week 2', 'Start ten trial-user interviews. Send the first weekly report.'], ['Week 3', 'Find where trials stop. Run the first small test.'], ['Week 4', 'Set a starting point and agree targets.']]],
-  ['Days 31 to 60', 'Proof', 'Small tests, given enough time to rise.', [['Week 5', 'Guided first session against the current start.'], ['Week 6', 'The weekly criteria teardown begins.'], ['Week 7', 'Two RPO messages, side by side.'], ['Week 8', 'Online roundtable with 8 to 10 staffing leaders.']]],
-  ['Days 61 to 90', 'Bake', 'Put heat behind what worked.', [['Week 9', 'Publish one RPO customer story.'], ['Week 10', 'Link the criteria check to the trial.'], ['Week 11', 'Clean handoff from trial to sales.'], ['Week 12', 'Try one new channel, such as an ATS partner.'], ['Week 13', 'Review together: keep, change or stop.']]]
+  ['Days 1 to 30', 'Tune', 'Check the kart before touching the engine.', [['Week 1', 'Agree the first audience and check the tracking.'], ['Week 2', 'Start ten trial-user interviews. Send the first weekly report.'], ['Week 3', 'Find where trials stop. Run the first small test.'], ['Week 4', 'Set a starting point and agree targets.']]],
+  ['Days 31 to 60', 'Test', 'Small changes. Read the lap time. Repeat.', [['Week 5', 'Guided first session against the current start.'], ['Week 6', 'The weekly criteria teardown begins.'], ['Week 7', 'Two messages for that audience, side by side.'], ['Week 8', 'Online roundtable with 8 to 10 hiring leaders.']]],
+  ['Days 61 to 90', 'Race', 'Go faster on the parts that worked.', [['Week 9', 'Publish one customer story, from problem to result.'], ['Week 10', 'Link the criteria check to the trial.'], ['Week 11', 'Clean handoff from trial to sales.'], ['Week 12', 'Try one new channel, such as an ATS partner.'], ['Week 13', 'Review together: keep, change or stop.']]]
 ];
-$('#bake-grid').innerHTML = plan.map(p => `<article><span class="days">${p[0]}</span><h3>${p[1]}</h3><p class="goal">${p[2]}</p><dl>${p[3].map(w => `<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('')}</dl></article>`).join('');
+$('#lap-grid').innerHTML = plan.map(p => `<article><span class="days">${p[0]}</span><h3>${p[1]}</h3><p class="goal">${p[2]}</p><dl>${p[3].map(w => `<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('')}</dl></article>`).join('');
 
-// Kitchen maths
+// Drive through the 13 weeks
+const course = 'M120 250C40 250 30 170 78 140S150 110 130 70 200 10 270 34s60 70 130 60 120 40 110 100-90 56-150 56Z';
+$('#track').innerHTML = `<svg viewBox="0 0 540 290" fill="none" aria-hidden="true"><path d="${course}" stroke="#fff" stroke-width="42"/><path d="${course}" stroke="#e2402b" stroke-width="42" stroke-dasharray="14 14"/><path d="${course}" stroke="#2c3140" stroke-width="32"/><path id="done" d="${course}" stroke="#eaff7b" stroke-width="6" stroke-linecap="round"/><path d="${course}" stroke="#ffffff70" stroke-width="2" stroke-dasharray="8 10"/><g transform="translate(120 250)"><path d="M-7-16h7v8h-7zM0-8h7v8H0zM-7 0h7v8h-7zM0 8h7v8H0z" fill="#fff"/></g><g id="racer"><rect x="-17" y="-10" width="34" height="20" rx="6" fill="#e2402b" stroke="#fff" stroke-width="3"/><path d="M-12-13h9M-12 13h9M6-13h8M6 13h8" stroke="#0d0e12" stroke-width="6" stroke-linecap="round"/><rect x="-9" y="-7" width="14" height="14" rx="4" fill="#ffd9a0" stroke="#b85c22" stroke-width="2"/></g></svg><span class="scribble">Austin has<br>a bigger one</span>`;
+const weeks = plan.flatMap((p, lap) => p[3].map(w => [lap, ...w]));
+const line = $('#done'), length = line.getTotalLength();
+let at = 0, target = 0, driving = false;
+function place(d) {
+  const p = line.getPointAtLength(d), q = line.getPointAtLength(Math.min(d + 2, length)), b = line.getPointAtLength(Math.max(d - 2, 0));
+  $('#racer').setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y - b.y, q.x - b.x) * 180 / Math.PI})`);
+  line.style.strokeDasharray = `${d} ${length}`;
+}
+function drive() {
+  if (reduced || Math.abs(target - at) < .5) { at = target; place(at); driving = false; return; }
+  at += (target - at) * .12; place(at); requestAnimationFrame(drive);
+}
+function showWeek() {
+  const n = +$('#week').value, [lap, , text] = weeks[n - 1];
+  $('#week-out').textContent = n;
+  $('#week').setAttribute('aria-valuetext', `Week ${n}: ${text}`);
+  $('#week-lap').textContent = `Lap ${lap + 1} / ${plan[lap][0]}`;
+  $('#week-title').textContent = plan[lap][1];
+  $('#week-body').textContent = text;
+  $$('#lap-grid article').forEach((a, i) => a.classList.toggle('now', i === lap));
+  target = (n - .5) / 13 * length;
+  if (!driving) { driving = true; drive(); }
+}
+// Lap times
 $('#tray').innerHTML = '<i></i>'.repeat(100);
-const buns = $$('#tray i');
+const tyres = $$('#tray i');
 function maths() {
   const act = +$('#activation').value, paid = +$('#paid').value;
   const wins = a => Math.round(a * paid / 100);
@@ -143,7 +174,7 @@ function maths() {
   $('#paid-out').textContent = paid + '%';
   $('#wins').textContent = now;
   $('#lift').textContent = `Get ${next} of them to a shortlist instead of ${act}, and that is ${gain} more ${gain === 1 ? 'customer' : 'customers'}.`;
-  buns.forEach((b, i) => b.className = i < now ? 'paid' : i < act ? 'act' : '');
+  tyres.forEach((b, i) => b.className = i < now ? 'paid' : i < act ? 'act' : '');
   $('#tray').setAttribute('aria-label', `Of 100 sign-ups, ${act} reach a first shortlist and ${now} become customers`);
 }
 $('#activation').oninput = $('#paid').oninput = maths;
@@ -157,8 +188,10 @@ function motion() {
   $('#motion').setAttribute('aria-pressed', String(reduced));
 }
 motion();
+$('#week').oninput = showWeek;
+showWeek();
 $('#motion').onclick = () => { reduced = !reduced; motion(); if (!reduced) loop(); };
-$$('section:not(.hero) h2,.four-metrics,.bake-grid,.jd').forEach(el => el.classList.add('reveal'));
+$$('section:not(.hero) h2,.four-metrics,.lap-grid,.jd').forEach(el => el.classList.add('reveal'));
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); reveal.unobserve(e.target); } }), { threshold: .1 });
 $$('.reveal').forEach(el => reveal.observe(el));
 addEventListener('scroll', () => { $('#progress').style.width = scrollY / (document.documentElement.scrollHeight - innerHeight) * 100 + '%'; }, { passive: true });
