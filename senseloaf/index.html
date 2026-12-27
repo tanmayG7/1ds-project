@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good growth needs proof</title>
+<meta name="claude:search" content="A playful one-page growth proposal for Senseloaf with a bakery theme. Readers scroll through a 90-day plan, take apart a vague job description, open six growth ideas and move sliders on a trial-to-customer calculator. Dark navy, lime and warm bread illustrations. Also called a founder pitch page or field guide.">
+<meta name="description" content="A 90-day growth idea for Senseloaf. Made for Prakhar by Tanmay Garg.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Prakhar, good growth needs proof.">
+<meta property="og:description" content="The bread kind. And the customer kind. A 90-day growth idea for Senseloaf, by Tanmay Garg.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍞%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="bake.css">
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <a href="#start" class="wordmark">For Senseloaf</a>
+  <span class="edition">A FIELD GUIDE TO THE NEXT 90 DAYS</span>
+  <button id="motion" aria-pressed="false">Motion on</button>
+  <a class="nav-cta" href="#recipe">See the recipe ↗</a>
+</header>
+<main>
+
+<section class="hero" id="start">
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <p class="eyebrow">A LITTLE LESS PITCH. A LOT MORE PROOF.</p>
+    <h1>Prakhar, good<br>growth needs <em>proof.</em><span class="hero-small">The bread kind. And the customer kind.</span></h1>
+    <p class="lede">One plan. Ninety days. A few ideas worth testing,<br class="wide"> and a simple way to tell if they worked.</p>
+    <a class="round-link" href="#premise"><span>↓</span> Scroll into the plan</a>
+    <p class="scribble hero-note">made for you, by Tanmay ↗</p>
+  </div>
+  <div class="hero-collage">
+    <div class="mountain-cutout" id="loaf"></div>
+    <div class="sticker sticker-lime">LESS PITCH.<br>MORE PROOF.</div>
+    <div class="mini-book"><span>RECIPE / 01</span><b>How to<br>prove a<br>better hire.</b><i>For Prakhar ↗</i></div>
+    <span class="star-doodle" aria-hidden="true">✳</span>
+    <span class="scribble collage-note">yes, there’s a plan<br>under the crust ↓</span>
+  </div>
+</section>
+<div class="vibe-strip" aria-hidden="true"><span>KNEAD THE PROBLEM</span><b>✳</b><span>TEST SMALL</span><b>✳</b><span>SHOW THE EVIDENCE</span><b>✳</b><span>KEEP A HUMAN IN THE KITCHEN</span><b>✳</b></div>
+
+<section class="paper premise" id="premise">
+  <p class="eyebrow">THE STARTING POINT</p>
+  <div class="split">
+    <h2>Everyone sells<br>faster hiring.<br><em>You can sell<br>better evidence.</em></h2>
+    <div class="body-copy">
+      <p>Saving time is a nice line on a slide. Winning more work is a reason to buy. Recruiting firms compete on whose candidate the client believes in.</p>
+      <p>So here is the bet: <strong>help recruiting firms win more work, and let the evidence do the selling.</strong></p>
+      <div class="small-rule"></div>
+      <p class="founder-note">“Fix the criteria first. Then go fast.”<span>You, on <a href="https://www.linkedin.com/posts/prakhar-agrawal_almost-every-sales-call-im-in-starts-with-activity-7488629172769234944-VyDk" target="_blank" rel="noreferrer">LinkedIn, July 2026</a>. The whole plan follows that order.</span></p>
+      <div class="sticky-note"><span>NOTE TO SELF</span><b>Marketing has criteria too. Fix those first.</b><small>Who is it for? What would prove it worked?</small></div>
+    </div>
+  </div>
+  <div class="four-metrics">
+    <div><strong>1</strong><span>Audience first: recruiting and RPO firms.</span></div>
+    <div><strong>3</strong><span>Moves: attract, activate, convert.</span></div>
+    <div><strong>1 a week</strong><span>One test, one report, one decision.</span></div>
+    <div><strong>90 days</strong><span>Then keep, change or stop.</span></div>
+  </div>
+</section>
+
+<section class="strategy" id="recipe">
+  <p class="eyebrow">THE RECIPE</p>
+  <h2>Get them curious.<br>Get them a result.<br><em>Give them proof.</em></h2>
+  <p class="section-intro">Three moves, and one habit that improves all of them. Tap a step.</p>
+  <div class="route-track" id="route-track"></div>
+  <div class="route-detail" aria-live="polite"><span id="route-number"></span><h3 id="route-title"></h3><p id="route-body"></p></div>
+</section>
+
+<section class="tear" id="criteria">
+  <p class="eyebrow">TASTE TEST</p>
+  <div class="split">
+    <div>
+      <h2>“Good communicator.”<br><em>Says who?</em></h2>
+      <p class="section-intro">This could be a weekly post: take one job description, find the lines nobody can measure, and fix them in public. Tap a highlighted line.</p>
+      <div class="jd" role="group" aria-label="Illustrative job description">
+        <span class="jd-kicker">WANTED / CALL-CENTRE ASSOCIATE</span>
+        <p>We are a fast-growing company. The right person is a</p>
+        <div id="jd-lines"></div>
+        <span class="scribble jd-note">everyone has written this one</span>
+      </div>
+    </div>
+    <div class="verdict" aria-live="polite">
+      <span class="verdict-label">WHAT IT SAYS</span><p class="struck" id="v-vague"></p>
+      <span class="verdict-label">WHAT YOU CAN TEST</span><h3 id="v-test"></h3>
+      <span class="verdict-label">WHERE THE PROOF COMES FROM</span><p id="v-proof"></p>
+      <div class="meter"><i id="v-meter"></i></div><small id="v-count"></small>
+    </div>
+  </div>
+  <p class="fine">Made-up job description, for illustration. Real criteria would be agreed with the hiring team and checked for fairness.</p>
+</section>
+
+<section class="paper plays" id="plays">
+  <p class="eyebrow">FRESH OUT OF THE OVEN</p>
+  <div class="section-heading"><h2>Okay, here’s<br><em>the fun part.</em></h2><p>Six ideas. Open one to see why it might work, the first small test, and what would tell us to stop.</p></div>
+  <div class="play-filters" id="filters"><button class="selected" aria-pressed="true" data-filter="all">All six</button><button aria-pressed="false" data-filter="attract">Attract</button><button aria-pressed="false" data-filter="activate">Activate</button><button aria-pressed="false" data-filter="convert">Convert</button></div>
+  <div class="play-grid" id="play-grid"></div>
+</section>
+
+<section class="execution" id="plan">
+  <p class="eyebrow">THE NEXT 90 DAYS</p>
+  <h2>Prep. Proof. Bake.<br><em>No skipping steps.</em></h2>
+  <div class="bake-grid" id="bake-grid"></div>
+  <div class="measurement"><span>Right sign-ups</span><i>→</i><span>First shortlist</span><i>→</i><span>Active trials</span><i>→</i><span>Good demos</span><i>→</i><span>Customers</span></div>
+  <p class="fine">The same five numbers, every week, on one page. Targets get set in week 4, after we have seen the real starting point.</p>
+</section>
+
+<section class="paper economics" id="maths">
+  <p class="eyebrow">KITCHEN MATHS</p>
+  <div class="split">
+    <div>
+      <h2>Fix the middle<br><em>before buying<br>more flour.</em></h2>
+      <p class="section-intro">More traffic is expensive. A better first session often isn’t. Move the sliders and see what happens to the same 100 sign-ups.</p>
+      <div class="tray" id="tray" role="img" aria-label="100 trial sign-ups"></div>
+      <p class="tray-key"><span><i class="k-paid"></i>Customers</span><span><i class="k-act"></i>Reached a first shortlist</span><span><i></i>Signed up</span></p>
+    </div>
+    <div class="calculator">
+      <label for="activation">Reach a first shortlist <output id="act-out" for="activation"></output></label>
+      <input id="activation" type="range" min="10" max="90" step="5" value="30">
+      <label for="paid">Of those, become customers <output id="paid-out" for="paid"></output></label>
+      <input id="paid" type="range" min="5" max="50" step="5" value="20">
+      <div class="cac"><span id="wins"></span><p>customers from the same 100 sign-ups</p></div>
+      <div class="budget-note"><strong id="lift"></strong><p>No extra traffic. Only a better first session.</p></div>
+      <p class="fine">Made-up numbers to show how the maths works. These are not Senseloaf figures and not a forecast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="needs" id="needs">
+  <p class="eyebrow">HOUSE RULES</p>
+  <div class="split">
+    <div><h2>Not on<br><em>the menu yet.</em></h2><ul class="crossed"><li>Heavy ad spend</li><li>A big conference booth</li><li>Content for content’s sake</li><li>Price changes</li></ul><p class="section-intro">All of them could be right later. First we need to know what converts.</p></div>
+    <div><h2>What I’d ask<br><em>you for.</em></h2><ul class="ticks"><li><b>Data access</b> to sign-ups, trials and deals</li><li><b>One hour a week</b> of founder time</li><li><b>Introductions</b> to 10 trial users and 3 RPO customers</li><li><b>One product partner</b> for the first session</li></ul></div>
+  </div>
+</section>
+
+<section class="paper baker" id="baker">
+  <p class="eyebrow">WHO’S BAKING</p>
+  <div class="split">
+    <h2>Hi, I’m Tanmay.<br><em>Also a mechanical<br>engineer. Also<br>ended up here.</em></h2>
+    <div class="body-copy"><p>You started from the pain of applying for jobs. I came at it from the same side and built AiPply for job seekers. Now I’m more interested in the other side of that problem, where a better match beats a bigger pile.</p><p><a href="https://tanmayg7.github.io" target="_blank" rel="noreferrer">See my work ↗</a> &nbsp; <a href="https://www.linkedin.com/in/tg7" target="_blank" rel="noreferrer">LinkedIn ↗</a></p></div>
+  </div>
+  <div class="four-metrics">
+    <div><strong>5,900+</strong><span>AiPply users, grown organically.</span></div>
+    <div><strong>73</strong><span>B2B discovery calls in three months, across 11 campaigns.</span></div>
+    <div><strong>22%</strong><span>Reply rate on B2B outreach.</span></div>
+    <div><strong>~12 a year</strong><span>Events run for a B2B SaaS company.</span></div>
+  </div>
+</section>
+
+<section class="close" id="close">
+  <p class="eyebrow">THE TIMER’S SET</p>
+  <h2>So, shall we<br><em>bake?</em></h2>
+  <p class="section-intro">Pick the idea you’d argue with first. That’s probably where we should start.</p>
+  <a class="primary" href="#plays">Back to the six ideas ↗</a>
+  <details><summary>Sources and notes</summary>
+    <p>An independent proposal by Tanmay Garg. It is not an official Senseloaf page. Ideas are hypotheses to test, and the illustrations, job description and calculator numbers are made up.</p>
+    <p>The “send proof” idea builds on a <a href="https://www.senseloaf.ai/blog-articles/how-sia-gave-a-mid-sized-government-rpo-something-no-competitor-could-submit" target="_blank" rel="noreferrer">Senseloaf customer story</a>, which reports 50% higher submittal conversion for a government RPO. That figure is Senseloaf’s own.</p>
+    <p>Event reference: <a href="https://web.cvent.com/event/a777e836-2956-4afe-a041-bdd695d52b4a/summary" target="_blank" rel="noreferrer">Staffing Industry Analysts Executive Forum</a>, 8 to 11 March 2027, Miami Beach.</p>
+  </details>
+  <footer><span>For Senseloaf / the next 90 days</span><span>Strategy and design by Tanmay Garg</span><a href="#start">Back to the top ↑</a></footer>
+</section>
+</main>
+
+<dialog id="play-dialog" aria-labelledby="dialog-title"><button id="close-dialog" aria-label="Close idea">×</button><div id="dialog-art"></div><div class="dialog-copy"><p class="eyebrow" id="dialog-label"></p><h2 id="dialog-title"></h2><p id="dialog-hook"></p><div class="dialog-sections" id="dialog-sections"></div></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
